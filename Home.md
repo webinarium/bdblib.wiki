@@ -1,0 +1,1 @@
+This library is an upper-level layer on top of [Berkeley DB](http://www.oracle.com/technology/products/berkeley-db) library. Main goals of the library are to simplify original Berkeley DB API, and to add seamless serialization.
