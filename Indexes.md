@@ -44,11 +44,11 @@ int cities_index (DB *,              // you should never rely on this parameter
 }
 ```
 
-**IMPORTANT!** You must never use bdb::release function inside index callbacks - all memory cleanup will be performed automatically in Berkeley DB (just an exception from the rule, mentioned in [earlier section](//github.com/arodygin/bdblib/wiki/Serialization)).
+**IMPORTANT!** You must never use bdb::release function inside index callbacks - all memory cleanup will be performed automatically in Berkeley DB (just an exception from the rule, mentioned in [earlier section](//github.com/webinarium/bdblib/wiki/Serialization)).
 
 ## Sorting callback
 
-This is another callback function, you have to provide when opening a table, and it's completely the same as in [tables](//github.com/arodygin/bdblib/wiki/Tables). Let's just write down the function:
+This is another callback function, you have to provide when opening a table, and it's completely the same as in [tables](//github.com/webinarium/bdblib/wiki/Tables). Let's just write down the function:
 
 ```c++
 int cities_compare (DB *, const DBT * dbt1, const DBT * dbt2)
@@ -80,7 +80,7 @@ Also, it's very important to keep both indexing and sorting methods being the sa
 
 ## Check whether a record exists
 
-This is as simple as it was in [tables](//github.com/arodygin/bdblib/wiki/Tables):
+This is as simple as it was in [tables](//github.com/webinarium/bdblib/wiki/Tables):
 
 ```c++
     patients::cities key;

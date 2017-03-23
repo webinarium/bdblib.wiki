@@ -4,7 +4,7 @@ As you maybe already know, Berkeley DB's databases are not relational and each s
 
 Berkeley DB provides four different access methods for its databases, but the library always uses _B-Tree_ one. This means that records, even when they are a binary mess, are stored in some predefined order. To keep records sorted Berkeley DB calls custom callback function each time it has to rearrange a record. This callback function gets two _keys_ as input, and must return their comparison result (```-1``` if first key is less than second one, ```+1``` if first key is greater than second one, or ```0``` if keys are equal). There is one more parameter in the callback's prototype, but you should never use it.
 
-For example, let's take same ```patients::key``` structure from [previous section](//github.com/arodygin/bdblib/wiki/Serialization) and assume that we need to sort our records by patient's name (last, then first):
+For example, let's take same ```patients::key``` structure from [previous section](//github.com/webinarium/bdblib/wiki/Serialization) and assume that we need to sort our records by patient's name (last, then first):
 
 ```c++
 int patients_compare (DB *, const DBT * dbt1, const DBT * dbt2)
@@ -147,7 +147,7 @@ We can also easily update the _data_ part of existing record:
 
 You should keep in mind that on update the whole _data_ part is rewritten completely, not just the field we changed. So, we could even do not select original record, but just set all _data_ fields from scratch.
 
-There is one big restriction here, which makes the usage of Berkeley DB databases not so easy - you can't change _key_ part at all, only the _data_ one. It could seem like not a problem at the moment, but we will get back to the question later, discussing [indexes](//github.com/arodygin/bdblib/wiki/Indexes).
+There is one big restriction here, which makes the usage of Berkeley DB databases not so easy - you can't change _key_ part at all, only the _data_ one. It could seem like not a problem at the moment, but we will get back to the question later, discussing [indexes](//github.com/webinarium/bdblib/wiki/Indexes).
 
 ## Recordsets
 

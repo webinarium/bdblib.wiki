@@ -40,7 +40,7 @@ The ```bdb::index::add_foreign``` function has second optional boolean parameter
 
 It was already mentioned that disability to update existing key is a serious blocker, which is not so easy to work around. Really, what if some patient will change his/her name per some reason. We have no method to say to Berkeley DB - _"replace the key of 'Artem Rodygin' with 'Thomas Rodriguez'"_.
 
-One way to work around is move first and last names to the _data_ part, and use [sequence](//github.com/arodygin/bdblib/wiki/Sequences) for _key_ part. This is a simplest way to solve, but we still need ability to find patients by name, so in this case we will be forced to create two additional indexes - one for first name and another for last one - and join these two indexes each time when searching for a patient.
+One way to work around is move first and last names to the _data_ part, and use [sequence](//github.com/webinarium/bdblib/wiki/Sequences) for _key_ part. This is a simplest way to solve, but we still need ability to find patients by name, so in this case we will be forced to create two additional indexes - one for first name and another for last one - and join these two indexes each time when searching for a patient.
 
 Another way to update a key is just to insert new record with new _key_ value and with a copy of _data_ part, and then delete a record with old _key_ value. But if we have foreign keys, related to these data, then removal of existing record with old _key_ value will either be impossible, or cause a data loss - depending on cascade removal setting.
 

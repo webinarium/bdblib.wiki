@@ -40,14 +40,14 @@ Windows users, who don't want to fall into building the Boost, can use official 
   * Multithreaded, static runtime
   * Multithreaded debug, static runtime
 
-![BoostPro](https://raw.github.com/wiki/arodygin/bdblib/boostpro.png)
+![BoostPro](https://raw.github.com/wiki/webinarium/bdblib/boostpro.png)
 
 ## Building for Linux
 
 If you are familiar with CMake, you know how to generate a project file for your favourite IDE, like KDevelop, Code::Blocks, Eclipse, whatever. Otherwise the simplest way is to generate standard UNIX makefiles:
 
 ```sh
-$ git clone https://github.com/arodygin/bdblib.git
+$ git clone https://github.com/webinarium/bdblib.git
 $ cd bdblib
 $ ./unix.sh
 ```
@@ -69,14 +69,14 @@ $ make
 
 This will build the entire project. You can also list all possible make's targets with ```make help```.
 
-In case of errors in CMake or building please raise [new issue](//github.com/arodygin/bdblib/issues/new) with detailed description and output.
+In case of errors in CMake or building please raise [new issue](//github.com/webinarium/bdblib/issues/new) with detailed description and output.
 
 ## Building for Windows
 
 First of all, generate Visual Studio 2008 solution:
 
 ```sh
-> git clone https://github.com/arodygin/bdblib.git
+> git clone https://github.com/webinarium/bdblib.git
 > cd bdblib
 > vs2008.cmd
 ```
